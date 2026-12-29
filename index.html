@@ -72,14 +72,15 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 <a href="#film"><span lang="zh-Hant">動畫短片</span><span lang="en">Animated film</span></a>
 <a href="#rag"><span lang="zh-Hant">RAG 驗證</span><span lang="en">RAG evaluation</span></a>
 <a href="#gpu"><span lang="zh-Hant">平行運算</span><span lang="en">GPU computing</span></a>
+<a href="#game"><span lang="zh-Hant">動作遊戲</span><span lang="en">Action game</span></a>
 <button id="lang" type="button"><span lang="zh-Hant">English</span><span lang="en">中文</span></button>
 </nav>
 <div class="hero">
 <h1><span lang="zh-Hant">曾俊耀</span><span lang="en">Chun-Yao Tseng</span></h1>
 <dl>
 <div><dt><span lang="zh-Hant">學歷</span><span lang="en">Education</span></dt><dd><span lang="zh-Hant">國立陽明交通大學<br>資訊工程碩士班（就讀中）<br><br>國立清華大學<br>資訊工程學系（學士）</span><span lang="en">National Yang Ming Chiao Tung University<br>Master's in computer science (in progress)<br><br>National Tsing Hua University<br>Bachelor's in computer science</span></dd></div>
-<div><dt><span lang="zh-Hant">專案領域</span><span lang="en">Project areas</span></dt><dd><span lang="zh-Hant">室內定位、衛星網路、機器人、電腦動畫、LLM 評估、平行運算</span><span lang="en">Indoor positioning, satellite networks, robotics, computer animation, LLM evaluation, parallel computing</span></dd></div>
-<div><dt><span lang="zh-Hant">使用工具</span><span lang="en">Tools</span></dt><dd>Python, C++, CUDA, OpenMP, Open3D, PyBullet, LeRobot, Sionna RT, Blender, Git</dd></div>
+<div><dt><span lang="zh-Hant">專案領域</span><span lang="en">Project areas</span></dt><dd><span lang="zh-Hant">室內定位、衛星網路、機器人、電腦動畫、語言模型、平行運算、遊戲開發</span><span lang="en">Indoor positioning, satellite networks, robotics, computer animation, language models, parallel computing, game development</span></dd></div>
+<div><dt><span lang="zh-Hant">使用工具</span><span lang="en">Tools</span></dt><dd>Python, C++, CUDA, OpenMP, MPI, PyTorch, Open3D, PyBullet, LeRobot, Sionna RT, Blender, Git</dd></div>
 <div><dt>Email</dt><dd><a href="mailto:yao2494@gmail.com">yao2494@gmail.com</a></dd></div>
 <div><dt>GitHub</dt><dd><a href="https://github.com/jimmytseng910">jimmytseng910</a></dd></div>
 </dl>
@@ -127,13 +128,13 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 <h3><span lang="zh-Hant">總換手次數（越少越好）</span><span lang="en">Total handovers (lower is better)</span></h3>
 <p class="cap" lang="zh-Hant">50 位使用者、3600 秒、每顆衛星頻寬 15</p><p class="cap" lang="en">50 users, 3600 seconds, bandwidth of 15 per satellite</p>
 <div class="bars">
-<div class="bar"><span lang="zh-Hant">選剩餘頻寬最多</span><span lang="en">Most free bandwidth</span><div><i style="width:80%"></i>148</div></div>
-<div class="bar"><span lang="zh-Hant">加權折衷</span><span lang="en">Weighted mix</span><div><i style="width:51.9%"></i>96</div></div>
+<div class="bar"><span lang="zh-Hant">選剩餘頻寬最多</span><span lang="en">Most free bandwidth</span><div><i style="width:80%"></i>148.2</div></div>
+<div class="bar"><span lang="zh-Hant">加權折衷</span><span lang="en">Weighted mix</span><div><i style="width:51.7%"></i>95.8</div></div>
 <div class="bar me"><span lang="zh-Hant">我的演算法</span><span lang="en">My algorithm</span><div><i style="width:50.5%"></i>93.5</div></div>
-<div class="bar"><span lang="zh-Hant">理論下限</span><span lang="en">Lower bound</span><div><i style="width:49.7%"></i>92</div></div>
+<div class="bar"><span lang="zh-Hant">理論下限</span><span lang="en">Lower bound</span><div><i style="width:49.8%"></i>92.3</div></div>
 </div>
-<p class="cap" lang="zh-Hant">數字為從報告圖表讀出的約略值。理論下限不考慮頻寬限制。衛星軌跡以 Telesat 星系資料在 STK 模擬。頻寬充足時，加權折衷法會略優於我的演算法。</p>
-<p class="cap" lang="en">Approximate values read from the chart in my report. The lower bound ignores bandwidth limits. Satellite paths were simulated in STK from Telesat constellation data. When bandwidth is plentiful, the weighted mix does slightly better than my algorithm.</p>
+<p class="cap" lang="zh-Hant">數字為 6 組測試的平均。理論下限不考慮頻寬限制。衛星軌跡以 Telesat 星系資料在 STK 模擬。頻寬充足時，加權折衷法會略優於我的演算法。</p>
+<p class="cap" lang="en">Averages over 6 test cases. The lower bound ignores bandwidth limits. Satellite paths were simulated in STK from Telesat constellation data. When bandwidth is plentiful, the weighted mix does slightly better than my algorithm.</p>
 </div>
 </div>
 </div></section>
@@ -216,12 +217,29 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 <p class="cap" lang="zh-Hant">以上是 2026 年 12 月期末報告時的階段結果，各類方法的完整比較當時尚未執行。</p>
 <p class="cap" lang="en">Interim results as of the December 2026 presentation; the full comparison across method types had not been run at that point.</p></div>
 </div>
+<h3 class="lead"><span lang="zh-Hant">個人作業：自己寫 Transformer</span><span lang="en">Individual assignment: a Transformer written by hand</span></h3>
+<div class="cols">
+<div><p style="margin-top:0" lang="zh-Hant">給模型兩個專利用語和它們的技術領域，讓它判斷意思有多接近。我用 PyTorch 自己實作多頭注意力與 encoder，沒有使用現成的注意力模組，也沒有用預訓練模型。</p>
+<p style="margin-top:0" lang="en">Given two patent phrases and their technical field, the model scores how close their meanings are. I implemented multi-head attention and the encoder myself in PyTorch, without the built-in attention module or any pretrained model.</p>
+<p lang="zh-Hant">我一次只改一個設定，記錄哪些有效。幫助最大的是延長訓練，其他有效的改動包括分開整理兩個用語的特徵，以及加上權重衰減。</p>
+<p lang="en">I changed one setting at a time and recorded what helped. Training longer helped most; other gains included pooling the two phrases separately and adding weight decay.</p></div>
+<div class="item"><h3><span lang="zh-Hant">預測與人工評分的相關係數（越高越好）</span><span lang="en">Correlation with human ratings (higher is better)</span></h3>
+<p class="cap" lang="zh-Hant">驗證集的 Pearson 相關係數，最高為 1</p>
+<p class="cap" lang="en">Pearson correlation on the validation set; the maximum is 1</p>
+<div class="bars">
+<div class="bar"><span lang="zh-Hant">課程原始設定</span><span lang="en">Course starting setup</span><div><i style="width:31.6%"></i>0.316</div></div>
+<div class="bar"><span lang="zh-Hant">調整後的單一模型</span><span lang="en">Tuned single model</span><div><i style="width:58.6%"></i>0.586</div></div>
+<div class="bar me"><span lang="zh-Hant">8 個模型平均</span><span lang="en">Average of 8 models</span><div><i style="width:62.9%"></i>0.629</div></div>
+</div>
+<p class="cap" lang="zh-Hant">8 個模型平均後，在 Kaggle 測試集得到 0.646。</p>
+<p class="cap" lang="en">The 8-model average scored 0.646 on the Kaggle test set.</p></div>
+</div>
 </div></section>
 
 <section id="gpu" class="dark"><div class="wrap">
 <h2><span lang="zh-Hant">用 GPU 加速運算</span><span lang="en">Speeding things up on GPUs</span></h2>
-<p class="meta" lang="zh-Hant">2024 年平行運算課程的期末專案與個人作業。C++、CUDA、OpenMP、OpenACC</p>
-<p class="meta" lang="en">Final project and individual assignments from 2024 parallel computing courses. C++, CUDA, OpenMP, OpenACC</p>
+<p class="meta" lang="zh-Hant">2024 年平行運算課程的期末專案與個人作業。C++、CUDA、OpenMP、OpenACC、MPI</p>
+<p class="meta" lang="en">Final project and individual assignments from 2024 parallel computing courses. C++, CUDA, OpenMP, OpenACC, MPI</p>
 <h3 class="lead"><span lang="zh-Hant">期末專案：旅行推銷員問題（兩人合作）</span><span lang="en">Final project: travelling salesman problem (team of two)</span></h3>
 <p lang="zh-Hant">找出走遍所有城市再回到起點的最短路線。城市一多，就無法逐一試完所有走法，所以我們用基因演算法逼近最佳解，並讓兩張 GPU 平行計算整個演化過程。</p><p lang="en">Find the shortest route that visits every city and returns to the start. With many cities, trying every route is impossible, so we approach the best answer with a genetic algorithm and run the whole evolution in parallel on two GPUs.</p>
 <div class="cols">
@@ -244,12 +262,29 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 <h3><span lang="zh-Hant">CNN 推論加速</span><span lang="en">Faster CNN inference</span></h3>
 <p lang="zh-Hant">用 OpenACC 把卷積層與全連接層搬到 GPU 上平行計算，推論時間從循序版本的約 200 秒降到約 0.85 秒。</p>
 <p lang="en">Moved the convolution and fully connected layers to the GPU with OpenACC, cutting inference from about 200 seconds in the sequential version to about 0.85.</p></div>
-<div class="item"><h3><span lang="zh-Hant">其他 CUDA 實作</span><span lang="en">Other CUDA work</span></h3>
-<ul lang="zh-Hant"><li>雙 GPU 的全點對最短路徑（Blocked Floyd-Warshall），GPU 之間直接傳資料</li><li>FlashAttention 前向計算，用 shared memory 減少重複讀取</li><li>雙 GPU 的 N-body 重力模擬</li></ul>
-<ul lang="en"><li>All-pairs shortest paths on two GPUs (blocked Floyd-Warshall), with direct GPU-to-GPU transfers</li><li>FlashAttention forward pass, using shared memory to avoid repeated reads</li><li>N-body gravity simulation on two GPUs</li></ul></div>
+<div class="item"><h3><span lang="zh-Hant">其他平行運算實作</span><span lang="en">Other parallel computing work</span></h3>
+<ul lang="zh-Hant"><li>雙 GPU 的全點對最短路徑（Blocked Floyd-Warshall），GPU 之間直接傳資料</li><li>FlashAttention 前向計算，用 shared memory 減少重複讀取</li><li>雙 GPU 的 N-body 重力模擬</li><li>用 MPI 與 OpenMP 平行繪製 3D 碎形；重新分配各行程的工作量後，一組測試從 15.7 秒降到 8.0 秒</li></ul>
+<ul lang="en"><li>All-pairs shortest paths on two GPUs (blocked Floyd-Warshall), with direct GPU-to-GPU transfers</li><li>FlashAttention forward pass, using shared memory to avoid repeated reads</li><li>N-body gravity simulation on two GPUs</li><li>3D fractal rendering with MPI and OpenMP; rebalancing work across processes cut one test case from 15.7 to 8.0 seconds</li></ul></div>
 <div class="item"><h3><span lang="zh-Hant">NVIDIA 課程證書</span><span lang="en">NVIDIA course certificates</span></h3>
 <ul lang="zh-Hant"><li>加速計算基礎：CUDA C/C++</li><li>加速計算基礎：CUDA Python</li><li>Accelerating CUDA C++ Applications with Multiple GPUs</li></ul>
 <ul lang="en"><li>Fundamentals of Accelerated Computing with CUDA C/C++</li><li>Fundamentals of Accelerated Computing with CUDA Python</li><li>Accelerating CUDA C++ Applications with Multiple GPUs</li></ul></div>
+</div>
+</div></section>
+
+<section id="game"><div class="wrap">
+<h2><span lang="zh-Hant">每次進場都不一樣的動作遊戲</span><span lang="en">An action game that changes every run</span></h2>
+<p class="meta" lang="zh-Hant">2023 年清華大學軟體設計與實驗期末專案，五人團隊。Cocos Creator、TypeScript、Firebase</p>
+<p class="meta" lang="en">2023 Software Studio final project at National Tsing Hua University, team of five. Cocos Creator, TypeScript, Firebase</p>
+<div class="cols">
+<div><p style="margin-top:0" lang="zh-Hant">受《Hades》啟發的 2D 動作遊戲。玩家從五名角色中選一名，闖過隨機產生的關卡並擊敗 Boss，再用怪物掉落的金幣解鎖新角色與技能。</p>
+<p style="margin-top:0" lang="en">A 2D action game inspired by Hades. Players pick one of five characters, fight through randomly generated stages to a boss, and use coins dropped by monsters to unlock characters and skills.</p>
+<p lang="zh-Hant"><a href="https://hades-project-bc8b0.web.app/">在瀏覽器試玩</a> &nbsp; <a href="https://github.com/Catking14/Hades_project">GitHub 原始碼</a></p>
+<p lang="en"><a href="https://hades-project-bc8b0.web.app/">Play in the browser</a> &nbsp; <a href="https://github.com/Catking14/Hades_project">Source on GitHub</a></p></div>
+<div class="item"><h3><span lang="zh-Hant">我的貢獻</span><span lang="en">My contributions</span></h3>
+<ul lang="zh-Hant"><li>法師角色：火球、範圍大招、衝刺與介面</li><li>史萊姆 Boss 的行為、場景與音效</li><li>哥布林、蘑菇與飛眼三種怪物</li></ul>
+<ul lang="en"><li>The Wizard: fireball, area-of-effect ultimate, dash and interface</li><li>The slime boss: behaviour, scene and sound</li><li>Three monsters: Goblin, Mushroom and Flying Eye</li></ul>
+<p class="cap" lang="zh-Hant">怪物的尋路演算法由隊友實作，美術素材取自公開素材包。</p>
+<p class="cap" lang="en">Monster pathfinding was written by a teammate, and the art comes from public asset packs.</p></div>
 </div>
 </div></section>
 </main>
