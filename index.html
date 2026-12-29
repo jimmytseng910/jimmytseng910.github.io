@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曾俊耀 Chun-Yao Tseng</title>
+<meta name="description" content="曾俊耀的作品集：機器人、室內定位、LLM 評估與電腦動畫。Portfolio of Chun-Yao Tseng: robotics, indoor positioning, LLM evaluation and computer animation.">
+<style>
+:root{color-scheme:light;--ink:#1b1715;--soft:#5d5550;--line:#ddd6d0;--wood:#3a2a22;--red:#c81e2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip}
+html[data-lang=zh] [lang=en],html[data-lang=en] [lang=zh-Hant]{display:none}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px}
+nav a{padding:9px 0;text-decoration:none}
+nav button{margin-left:auto;font:inherit;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}
+nav button:hover{background:#fff;color:var(--wood)}
+.dark :focus-visible{outline-color:#ffb9b3}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:21px}
+p{margin:12px 0 0;max-width:42em}
+.hero{padding-block:clamp(24px,5vw,64px) clamp(44px,6vw,76px)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 48px;margin:40px 0 0}
+dl div{border-top:1px solid #6b574b;padding-top:14px}
+dt{font-size:15px;color:#dccfc6}
+dd{margin:4px 0 0;overflow-wrap:anywhere}
+.room{margin-top:28px}
+.room img{margin:auto;width:min(100%,1000px)}
+.cap{font-size:14px;line-height:1.55;color:var(--soft)}
+section{padding-block:clamp(48px,7vw,88px)}
+.dark{background:var(--wood);color:#fff}
+.dark .meta,.dark .cap{color:#dccfc6}
+.dark a:hover{color:#ffb9b3}
+.meta{color:var(--soft);font-size:15px;max-width:none}
+.map{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;margin-top:48px}
+.map img{width:300px}
+.map div{flex:0 1 420px}
+.cols{display:grid;gap:36px 56px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+.cols>figure{margin:0}
+.item{border-top:1px solid var(--line);padding-top:18px}
+.dark .item{border-color:#6b574b}
+.num{display:block;font-size:clamp(36px,5vw,52px);line-height:1.1;font-weight:700;color:var(--red);margin-bottom:8px}
+.dark .num{color:#ffb9b3}
+ul{margin:14px 0 0;padding-left:1.2em}
+li{margin-top:6px}
+.bars{margin-top:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;margin-top:8px;font-size:15px;line-height:1.35}
+.bar div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar i{height:20px;background:#b9afa8}
+.bar.me i{background:var(--red)}
+footer{border-top:1px solid var(--line);padding-block:28px 44px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="dark"><div class="wrap">
+<nav>
+<a href="#robotics"><span lang="zh-Hant">實體 AI</span><span lang="en">Physical AI</span></a>
+<a href="#film"><span lang="zh-Hant">動畫短片</span><span lang="en">Animated film</span></a>
+<a href="#positioning"><span lang="zh-Hant">室內定位</span><span lang="en">Positioning</span></a>
+<a href="#rag"><span lang="zh-Hant">RAG 驗證</span><span lang="en">RAG evaluation</span></a>
+<button id="lang" type="button"><span lang="zh-Hant">English</span><span lang="en">中文</span></button>
+</nav>
+<div class="hero">
+<h1><span lang="zh-Hant">曾俊耀</span><span lang="en">Chun-Yao Tseng</span></h1>
+<dl>
+<div><dt><span lang="zh-Hant">學歷</span><span lang="en">Education</span></dt><dd><span lang="zh-Hant">國立陽明交通大學<br>資訊工程碩士班（就讀中）<br><br>國立清華大學<br>資訊工程學系（學士）</span><span lang="en">National Yang Ming Chiao Tung University<br>Master's in computer science (in progress)<br><br>National Tsing Hua University<br>Bachelor's in computer science</span></dd></div>
+<div><dt><span lang="zh-Hant">專案領域</span><span lang="en">Project areas</span></dt><dd><span lang="zh-Hant">機器人、室內定位、LLM 評估、電腦動畫</span><span lang="en">Robotics, indoor positioning, LLM evaluation, computer animation</span></dd></div>
+<div><dt><span lang="zh-Hant">使用工具</span><span lang="en">Tools</span></dt><dd>Python, Open3D, PyBullet, LeRobot, Sionna RT, Blender, Git</dd></div>
+<div><dt>Email</dt><dd><a href="mailto:yao2494@gmail.com">yao2494@gmail.com</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/jimmytseng910">jimmytseng910</a></dd></div>
+</dl>
+</div>
+</div></header>
+<main>
+<section id="robotics"><div class="wrap">
+<h2><span lang="zh-Hant">實體 AI：從看見到動手</span><span lang="en">Physical AI: from seeing to acting</span></h2>
+<p class="meta" lang="zh-Hant">2026 年秋季課程。三份個人作業與一個團隊期末專案。Python、Open3D、Habitat、PyBullet、LeRobot</p>
+<p class="meta" lang="en">Fall 2026 course. Three individual assignments and one team project. Python, Open3D, Habitat, PyBullet, LeRobot</p>
+<div class="room">
+<img src="images/reconstruction.webp" width="1379" height="736" loading="lazy" alt="以 RGB-D 影像重建的公寓一樓 3D 點雲 / 3D point cloud of an apartment floor reconstructed from RGB-D images">
+<p class="cap" lang="zh-Hant">我用 162 張 RGB-D 影像重建的公寓一樓。紅線是估計的相機軌跡。場景來自 Replica 資料集。</p>
+<p class="cap" lang="en">An apartment floor I reconstructed from 162 RGB-D frames. The red line is the estimated camera path. Scene from the Replica dataset.</p>
+</div>
+<div class="cols">
+<div class="item"><span class="num">2.74 cm</span>
+<h3><span lang="zh-Hant">3D 場景重建</span><span lang="en">3D scene reconstruction</span></h3>
+<p lang="zh-Hant">用 RANSAC 與 ICP 逐張配準深度影像。加上深度濾波、調整 voxel 並刪除重複影像後，一樓軌跡的平均誤差從 5.88 cm 降到 2.74 cm。</p>
+<p lang="en">Registers depth frames with RANSAC and ICP. Depth filtering, a tuned voxel size and dropping redundant frames cut mean trajectory error on the first floor from 5.88 cm to 2.74 cm.</p></div>
+<div class="item"><span class="num">10 / 10</span>
+<h3><span lang="zh-Hant">機器人導航</span><span lang="en">Robot navigation</span></h3>
+<p lang="zh-Hant">在語意地圖上用 RRT 規劃路徑，並以 SHACL 規則檢查禁區與個人空間。10 個公開測試案例都無碰撞抵達目標，換兩組亂數種子重新規劃也全部通過。</p>
+<p lang="en">Plans paths with RRT on a semantic map, using SHACL rules to check restricted zones and personal space. All 10 public test cases reached the goal without collision, and again with two other random seeds.</p></div>
+<div class="item"><span class="num">496 / 496</span>
+<h3><span lang="zh-Hant">機械手臂運動學</span><span lang="en">Robot arm kinematics</span></h3>
+<p lang="zh-Hant">自己實作 UR5 的正向與逆向運動學（damped least squares），公開 IK 測資零錯誤，並用它完成 10 / 10 次取放任務。</p>
+<p lang="en">My own forward and inverse kinematics for a UR5 arm (damped least squares). Zero errors on the public IK cases, and it drove 10 out of 10 pick-and-place episodes.</p></div>
+<div class="item"><span class="num">131 / 150</span>
+<h3><span lang="zh-Hant">疊杯子機器人（團隊）</span><span lang="en">Cup-stacking robot (team)</span></h3>
+<p lang="zh-Hant">讓 Franka 手臂在 Isaac Sim 裡把藍杯疊到粉杯上。我負責訓練 ACT 模仿學習模型。在放寬的起始範圍下，我訓練的兩個 v20 模型分別成功 131 和 118 次（各 150 次），兩者只差訓練種子。評估由隊友執行。</p>
+<p lang="en">A Franka arm in Isaac Sim stacks a blue cup on a pink one. I trained ACT imitation-learning policies. Over a widened range of start positions, my two v20 models succeeded 131 and 118 times out of 150; they differ only in training seed. A teammate ran the evaluations.</p></div>
+</div>
+<div class="map"><img src="images/navigation.webp" width="313" height="500" loading="lazy" alt="語意地圖上的 RRT 路徑 / RRT path on a semantic map">
+<div><h3><span lang="zh-Hant">怎麼讀這張導航圖</span><span lang="en">Reading the navigation map</span></h3>
+<p lang="zh-Hant">紅線是最終路徑，黑色細線是 RRT 搜尋過的分支。粉紅色是禁區，紫色蛋形是人的個人空間，路徑必須避開或遵守規則。</p>
+<p lang="en">The red line is the final path and the thin black lines are the branches RRT explored. Pink areas are restricted zones and purple ovals are personal space, which the planner has to respect.</p></div>
+</div>
+</div></section>
+
+<section id="film" class="dark"><div class="wrap">
+<h2><span lang="zh-Hant">《世一上》：武俠 3D 動畫短片</span><span lang="en">《世一上》, a wuxia 3D animated short</span></h2>
+<p class="meta" lang="zh-Hant">2026 年電腦動畫期末專案，兩人合作。Blender 5.3、Python、Mixamo、Git LFS</p>
+<p class="meta" lang="en">2026 computer animation final project, made by a team of two. Blender 5.3, Python, Mixamo, Git LFS</p>
+<div class="cols">
+<div><span class="num"><span lang="zh-Hant">3 分 31 秒</span><span lang="en">3 min 31 s</span></span>
+<p lang="zh-Hant">一名少年依序挑戰四道關卡的宗師。每一關都用上一種課堂技術，從布料模擬到剛體碎裂。</p>
+<p lang="en">A young fighter takes on four masters in turn. Each stage puts a technique from the course to work, from cloth simulation to rigid-body fracture.</p></div>
+<div class="item"><h3><span lang="zh-Hant">我負責角色與動畫</span><span lang="en">I handled characters and animation</span></h3>
+<ul lang="zh-Hant"><li>五個主要角色的臉型、髮型、服裝與骨架綁定</li><li>銜接 Mixamo 動作，用 IK 修正兵器與拳掌的接觸點</li><li>長袍、髮帶與白髮的布料模擬</li><li>用 Python 腳本自動建立服裝、頭髮並烘焙布料</li></ul>
+<ul lang="en"><li>Faces, hair, costumes and rigs for the five main characters</li><li>Blending Mixamo motions, with IK to fix weapon and hand contacts</li><li>Cloth simulation for robes, hair ribbons and flowing white hair</li><li>Python scripts that build costumes and hair and bake the cloth</li></ul>
+<p class="cap" lang="zh-Hant">場景、特效與算圖剪輯主要由隊友負責。</p>
+<p class="cap" lang="en">Scenes, effects, rendering and editing were mainly my teammate's work.</p></div>
+</div>
+</div></section>
+
+<section id="positioning"><div class="wrap">
+<h2><span lang="zh-Hant">用 WiFi 修正手機的室內定位</span><span lang="en">Correcting indoor phone tracking with WiFi</span></h2>
+<p class="meta" lang="zh-Hant">2026 年個人研究專案。Python、Jupyter、Sionna RT</p>
+<p class="meta" lang="en">2026 individual research project. Python, Jupyter, Sionna RT</p>
+<div class="cols">
+<div>
+<p style="margin-top:0" lang="zh-Hant">手機可以靠感測器推算走了多遠、往哪裡走（PDR），但方向誤差會越積越大。我用射線追蹤模擬 WiFi 訊號的強度與到達角度，再以 Kalman filter 和 PDR 融合。</p>
+<p style="margin-top:0" lang="en">A phone can estimate how far and which way you walked from its own sensors (PDR), but heading errors keep building up. I simulate WiFi signal strength and angle of arrival with ray tracing, then fuse them with PDR in a Kalman filter.</p>
+<div class="bars">
+<h3><span lang="zh-Hant">定位誤差（RMS，公尺）</span><span lang="en">Position error (RMS, metres)</span></h3>
+<p class="cap" lang="zh-Hant">加入每步 1° 的方向漂移</p><p class="cap" lang="en">With 1° of heading drift added per step</p>
+<div class="bar"><span lang="zh-Hant">只用 PDR</span><span lang="en">PDR only</span><div><i style="width:80%"></i>7.74</div></div>
+<div class="bar me"><span lang="zh-Hant">融合 WiFi 角度</span><span lang="en">Fused with WiFi</span><div><i style="width:15.3%"></i>1.48</div></div>
+<p class="cap" lang="zh-Hant">原始資料，不加漂移</p><p class="cap" lang="en">Original data, no added drift</p>
+<div class="bar"><span lang="zh-Hant">只用 PDR</span><span lang="en">PDR only</span><div><i style="width:17.1%"></i>1.65</div></div>
+<div class="bar me"><span lang="zh-Hant">融合 WiFi 角度</span><span lang="en">Fused with WiFi</span><div><i style="width:11.6%"></i>1.12</div></div>
+</div>
+<p class="cap" lang="zh-Hant">這是我比較的多種融合設定中，兩種情境表現較平衡的一種。WiFi 訊號為模擬，結果來自單一路徑（32.7 m）與單一亂數種子，尚未在真實環境驗證。</p>
+<p class="cap" lang="en">This is one of the more balanced settings among the fusion variants I compared. WiFi signals are simulated, and results come from one 32.7 m path and one random seed; not yet validated in a real environment.</p>
+</div>
+<figure><img src="images/positioning.webp" width="641" height="624" loading="lazy" alt="加入方向漂移後各方法的估計軌跡 / Estimated paths of each method with heading drift">
+<p class="cap" lang="zh-Hant">加入漂移後，只用 PDR 的軌跡（紅）偏離真實路徑（黑），其他三條是用 WiFi 角度修正的不同版本。</p>
+<p class="cap" lang="en">With drift added, PDR alone (red) leaves the true path (black). The other three lines are variants corrected with WiFi angles.</p></figure>
+</div>
+</div></section>
+
+<section id="rag" class="dark"><div class="wrap">
+<h2><span lang="zh-Hant">RAG 的回答真的有根據嗎？</span><span lang="en">Are RAG answers really grounded?</span></h2>
+<p class="meta" lang="zh-Hant">2026 年大型語言模型課程專案，四人團隊。Python、RAGAS、SelfCheckGPT、NLI、LLM API</p>
+<p class="meta" lang="en">2026 large language models course project, team of four. Python, RAGAS, SelfCheckGPT, NLI, LLM APIs</p>
+<div class="cols">
+<div><p style="margin-top:0" lang="zh-Hant">附上引用來源，不代表每句話都有根據。我們評估已發表的驗證方法能否抓出沒有根據的句子，除了準確度，也比較穩定度與成本。</p>
+<p style="margin-top:0" lang="en">A citation doesn't guarantee that every claim is supported. We evaluate whether published verification methods can catch unsupported claims, comparing stability and cost as well as accuracy.</p>
+<p lang="zh-Hant">我們讓三個 LLM 判官用相同輸入各跑三次，每次的 F1 都有些微差異，所以只跑一次的分數不一定可靠。</p>
+<p lang="en">We ran three LLM judges three times each on identical inputs. Every judge's F1 varied slightly between runs, so a single run may not be a reliable score.</p></div>
+<div class="item"><h3><span lang="zh-Hant">我的貢獻</span><span lang="en">My contributions</span></h3>
+<ul lang="zh-Hant"><li>實作 RAGAS、SelfCheckGPT 與 NLI 等基準評分器</li><li>開發判官試驗的執行工具，記錄每次呼叫的 token 與成本</li><li>執行其中一個判官的三次校準實驗，由隊友獨立重算核對</li></ul>
+<ul lang="en"><li>Implemented baseline scorers including RAGAS, SelfCheckGPT and NLI</li><li>Built tooling for the judge pilot that logs tokens and cost for each call</li><li>Ran one judge's three calibration runs, which a teammate independently recomputed</li></ul>
+<p class="cap" lang="zh-Hant">以上是 2026 年 12 月期末報告時的階段結果，各類方法的完整比較當時尚未執行。</p>
+<p class="cap" lang="en">Interim results as of the December 2026 presentation; the full comparison across method types had not been run at that point.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="mailto:yao2494@gmail.com">yao2494@gmail.com</a> &nbsp; <a href="https://github.com/jimmytseng910">GitHub: jimmytseng910</a></div></footer>
+<script>
+{
+const root=document.documentElement;
+const set=l=>{root.dataset.lang=l;root.lang=l==='en'?'en':'zh-Hant'};
+let saved=null;try{saved=localStorage.getItem('lang')}catch{}
+const asked=new URLSearchParams(location.search).get('lang');
+const pick=[asked,saved].find(l=>l==='zh'||l==='en');
+set(pick||(navigator.language.toLowerCase().startsWith('zh')?'zh':'en'));
+document.getElementById('lang').addEventListener('click',()=>{
+  const l=root.dataset.lang==='zh'?'en':'zh';set(l);try{localStorage.setItem('lang',l)}catch{}
+});
+}
+</script>
+</body>
+</html>
