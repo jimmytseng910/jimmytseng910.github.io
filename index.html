@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>曾俊耀 Chun-Yao Tseng</title>
-<meta name="description" content="曾俊耀的作品集：機器人、室內定位、LLM 評估與電腦動畫。Portfolio of Chun-Yao Tseng: robotics, indoor positioning, LLM evaluation and computer animation.">
+<meta name="description" content="曾俊耀的作品集：室內定位、衛星網路、機器人、電腦動畫、LLM 評估與平行運算。Portfolio of Chun-Yao Tseng: indoor positioning, satellite networks, robotics, computer animation, LLM evaluation and parallel computing.">
 <style>
 :root{color-scheme:light;--ink:#1b1715;--soft:#5d5550;--line:#ddd6d0;--wood:#3a2a22;--red:#c81e2b}
 *{box-sizing:border-box;min-width:0}
@@ -31,17 +31,12 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr
 dl div{border-top:1px solid #6b574b;padding-top:14px}
 dt{font-size:15px;color:#dccfc6}
 dd{margin:4px 0 0;overflow-wrap:anywhere}
-.room{margin-top:28px}
-.room img{margin:auto;width:min(100%,1000px)}
 .cap{font-size:14px;line-height:1.55;color:var(--soft)}
 section{padding-block:clamp(48px,7vw,88px)}
 .dark{background:var(--wood);color:#fff}
 .dark .meta,.dark .cap{color:#dccfc6}
 .dark a:hover{color:#ffb9b3}
 .meta{color:var(--soft);font-size:15px;max-width:none}
-.map{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;margin-top:48px}
-.map img{width:300px}
-.map div{flex:0 1 420px}
 .cols{display:grid;gap:36px 56px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
 .cols>figure{margin:0}
 .item{border-top:1px solid var(--line);padding-top:18px}
@@ -55,82 +50,42 @@ li{margin-top:6px}
 .bar div{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .bar i{height:20px;background:#b9afa8}
 .bar.me i{background:var(--red)}
+.dark .bar i{background:#8d7769}
+.dark .bar.me i{background:#ffb9b3}
+.lead{font-size:clamp(23px,3vw,29px);margin-top:44px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-top:22px}
+.num.small{font-size:32px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.figs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px 48px;align-items:end;margin-top:44px}
+.figs figure{margin:0}
 footer{border-top:1px solid var(--line);padding-block:28px 44px}
-@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr)}}
+@media(max-width:720px){.cols,.figs{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.figs figure+figure img{width:220px}.bar{grid-template-columns:7.5em minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="dark"><div class="wrap">
 <nav>
+<a href="#positioning"><span lang="zh-Hant">室內定位</span><span lang="en">Positioning</span></a>
+<a href="#satellite"><span lang="zh-Hant">衛星換手</span><span lang="en">Satellites</span></a>
 <a href="#robotics"><span lang="zh-Hant">實體 AI</span><span lang="en">Physical AI</span></a>
 <a href="#film"><span lang="zh-Hant">動畫短片</span><span lang="en">Animated film</span></a>
-<a href="#positioning"><span lang="zh-Hant">室內定位</span><span lang="en">Positioning</span></a>
 <a href="#rag"><span lang="zh-Hant">RAG 驗證</span><span lang="en">RAG evaluation</span></a>
+<a href="#gpu"><span lang="zh-Hant">平行運算</span><span lang="en">GPU computing</span></a>
 <button id="lang" type="button"><span lang="zh-Hant">English</span><span lang="en">中文</span></button>
 </nav>
 <div class="hero">
 <h1><span lang="zh-Hant">曾俊耀</span><span lang="en">Chun-Yao Tseng</span></h1>
 <dl>
 <div><dt><span lang="zh-Hant">學歷</span><span lang="en">Education</span></dt><dd><span lang="zh-Hant">國立陽明交通大學<br>資訊工程碩士班（就讀中）<br><br>國立清華大學<br>資訊工程學系（學士）</span><span lang="en">National Yang Ming Chiao Tung University<br>Master's in computer science (in progress)<br><br>National Tsing Hua University<br>Bachelor's in computer science</span></dd></div>
-<div><dt><span lang="zh-Hant">專案領域</span><span lang="en">Project areas</span></dt><dd><span lang="zh-Hant">機器人、室內定位、LLM 評估、電腦動畫</span><span lang="en">Robotics, indoor positioning, LLM evaluation, computer animation</span></dd></div>
-<div><dt><span lang="zh-Hant">使用工具</span><span lang="en">Tools</span></dt><dd>Python, Open3D, PyBullet, LeRobot, Sionna RT, Blender, Git</dd></div>
+<div><dt><span lang="zh-Hant">專案領域</span><span lang="en">Project areas</span></dt><dd><span lang="zh-Hant">室內定位、衛星網路、機器人、電腦動畫、LLM 評估、平行運算</span><span lang="en">Indoor positioning, satellite networks, robotics, computer animation, LLM evaluation, parallel computing</span></dd></div>
+<div><dt><span lang="zh-Hant">使用工具</span><span lang="en">Tools</span></dt><dd>Python, C++, CUDA, OpenMP, Open3D, PyBullet, LeRobot, Sionna RT, Blender, Git</dd></div>
 <div><dt>Email</dt><dd><a href="mailto:yao2494@gmail.com">yao2494@gmail.com</a></dd></div>
 <div><dt>GitHub</dt><dd><a href="https://github.com/jimmytseng910">jimmytseng910</a></dd></div>
 </dl>
 </div>
 </div></header>
 <main>
-<section id="robotics"><div class="wrap">
-<h2><span lang="zh-Hant">實體 AI：從看見到動手</span><span lang="en">Physical AI: from seeing to acting</span></h2>
-<p class="meta" lang="zh-Hant">2026 年秋季課程。三份個人作業與一個團隊期末專案。Python、Open3D、Habitat、PyBullet、LeRobot</p>
-<p class="meta" lang="en">Fall 2026 course. Three individual assignments and one team project. Python, Open3D, Habitat, PyBullet, LeRobot</p>
-<div class="room">
-<img src="images/reconstruction.webp" width="1379" height="736" loading="lazy" alt="以 RGB-D 影像重建的公寓一樓 3D 點雲 / 3D point cloud of an apartment floor reconstructed from RGB-D images">
-<p class="cap" lang="zh-Hant">我用 162 張 RGB-D 影像重建的公寓一樓。紅線是估計的相機軌跡。場景來自 Replica 資料集。</p>
-<p class="cap" lang="en">An apartment floor I reconstructed from 162 RGB-D frames. The red line is the estimated camera path. Scene from the Replica dataset.</p>
-</div>
-<div class="cols">
-<div class="item"><span class="num">2.74 cm</span>
-<h3><span lang="zh-Hant">3D 場景重建</span><span lang="en">3D scene reconstruction</span></h3>
-<p lang="zh-Hant">用 RANSAC 與 ICP 逐張配準深度影像。加上深度濾波、調整 voxel 並刪除重複影像後，一樓軌跡的平均誤差從 5.88 cm 降到 2.74 cm。</p>
-<p lang="en">Registers depth frames with RANSAC and ICP. Depth filtering, a tuned voxel size and dropping redundant frames cut mean trajectory error on the first floor from 5.88 cm to 2.74 cm.</p></div>
-<div class="item"><span class="num">10 / 10</span>
-<h3><span lang="zh-Hant">機器人導航</span><span lang="en">Robot navigation</span></h3>
-<p lang="zh-Hant">在語意地圖上用 RRT 規劃路徑，並以 SHACL 規則檢查禁區與個人空間。10 個公開測試案例都無碰撞抵達目標，換兩組亂數種子重新規劃也全部通過。</p>
-<p lang="en">Plans paths with RRT on a semantic map, using SHACL rules to check restricted zones and personal space. All 10 public test cases reached the goal without collision, and again with two other random seeds.</p></div>
-<div class="item"><span class="num">496 / 496</span>
-<h3><span lang="zh-Hant">機械手臂運動學</span><span lang="en">Robot arm kinematics</span></h3>
-<p lang="zh-Hant">自己實作 UR5 的正向與逆向運動學（damped least squares），公開 IK 測資零錯誤，並用它完成 10 / 10 次取放任務。</p>
-<p lang="en">My own forward and inverse kinematics for a UR5 arm (damped least squares). Zero errors on the public IK cases, and it drove 10 out of 10 pick-and-place episodes.</p></div>
-<div class="item"><span class="num">131 / 150</span>
-<h3><span lang="zh-Hant">疊杯子機器人（團隊）</span><span lang="en">Cup-stacking robot (team)</span></h3>
-<p lang="zh-Hant">讓 Franka 手臂在 Isaac Sim 裡把藍杯疊到粉杯上。我負責訓練 ACT 模仿學習模型。在放寬的起始範圍下，我訓練的兩個 v20 模型分別成功 131 和 118 次（各 150 次），兩者只差訓練種子。評估由隊友執行。</p>
-<p lang="en">A Franka arm in Isaac Sim stacks a blue cup on a pink one. I trained ACT imitation-learning policies. Over a widened range of start positions, my two v20 models succeeded 131 and 118 times out of 150; they differ only in training seed. A teammate ran the evaluations.</p></div>
-</div>
-<div class="map"><img src="images/navigation.webp" width="313" height="500" loading="lazy" alt="語意地圖上的 RRT 路徑 / RRT path on a semantic map">
-<div><h3><span lang="zh-Hant">怎麼讀這張導航圖</span><span lang="en">Reading the navigation map</span></h3>
-<p lang="zh-Hant">紅線是最終路徑，黑色細線是 RRT 搜尋過的分支。粉紅色是禁區，紫色蛋形是人的個人空間，路徑必須避開或遵守規則。</p>
-<p lang="en">The red line is the final path and the thin black lines are the branches RRT explored. Pink areas are restricted zones and purple ovals are personal space, which the planner has to respect.</p></div>
-</div>
-</div></section>
-
-<section id="film" class="dark"><div class="wrap">
-<h2><span lang="zh-Hant">《世一上》：武俠 3D 動畫短片</span><span lang="en">《世一上》, a wuxia 3D animated short</span></h2>
-<p class="meta" lang="zh-Hant">2026 年電腦動畫期末專案，兩人合作。Blender 5.3、Python、Mixamo、Git LFS</p>
-<p class="meta" lang="en">2026 computer animation final project, made by a team of two. Blender 5.3, Python, Mixamo, Git LFS</p>
-<div class="cols">
-<div><span class="num"><span lang="zh-Hant">3 分 31 秒</span><span lang="en">3 min 31 s</span></span>
-<p lang="zh-Hant">一名少年依序挑戰四道關卡的宗師。每一關都用上一種課堂技術，從布料模擬到剛體碎裂。</p>
-<p lang="en">A young fighter takes on four masters in turn. Each stage puts a technique from the course to work, from cloth simulation to rigid-body fracture.</p></div>
-<div class="item"><h3><span lang="zh-Hant">我負責角色與動畫</span><span lang="en">I handled characters and animation</span></h3>
-<ul lang="zh-Hant"><li>五個主要角色的臉型、髮型、服裝與骨架綁定</li><li>銜接 Mixamo 動作，用 IK 修正兵器與拳掌的接觸點</li><li>長袍、髮帶與白髮的布料模擬</li><li>用 Python 腳本自動建立服裝、頭髮並烘焙布料</li></ul>
-<ul lang="en"><li>Faces, hair, costumes and rigs for the five main characters</li><li>Blending Mixamo motions, with IK to fix weapon and hand contacts</li><li>Cloth simulation for robes, hair ribbons and flowing white hair</li><li>Python scripts that build costumes and hair and bake the cloth</li></ul>
-<p class="cap" lang="zh-Hant">場景、特效與算圖剪輯主要由隊友負責。</p>
-<p class="cap" lang="en">Scenes, effects, rendering and editing were mainly my teammate's work.</p></div>
-</div>
-</div></section>
-
 <section id="positioning"><div class="wrap">
 <h2><span lang="zh-Hant">用 WiFi 修正手機的室內定位</span><span lang="en">Correcting indoor phone tracking with WiFi</span></h2>
 <p class="meta" lang="zh-Hant">2026 年個人研究專案。Python、Jupyter、Sionna RT</p>
@@ -157,10 +112,99 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 </div>
 </div></section>
 
-<section id="rag" class="dark"><div class="wrap">
+<section id="satellite" class="dark"><div class="wrap">
+<h2><span lang="zh-Hant">讓低軌衛星少換手幾次</span><span lang="en">Fewer handovers for low-orbit satellites</span></h2>
+<p class="meta" lang="zh-Hant">2024 年清華大學專題研究，個人完成。Python、圖論、Ansys STK</p>
+<p class="meta" lang="en">2024 undergraduate research project at National Tsing Hua University, done individually. Python, graph algorithms, Ansys STK</p>
+<div class="cols">
+<div>
+<p style="margin-top:0" lang="zh-Hant">低軌衛星移動很快，使用者必須不斷換到下一顆衛星，每次換手都可能造成中斷。每顆衛星能服務的人數有限，使用者上線的時段也不同，所以不能各自挑最好的路徑。</p>
+<p style="margin-top:0" lang="en">Low-orbit satellites move fast, so users keep switching to the next one, and each handover risks an interruption. Each satellite can serve only so many users, and users are online at different times, so they can't all simply take their own best path.</p>
+<p lang="zh-Hant">我設計了一套近似演算法：依使用者離線的時間切成多個時段，每段建立一張圖，再用 Bhandari 演算法同時找出所有人的路徑，讓該時段的總換手次數最少。</p>
+<p lang="en">I designed an approximation algorithm. It splits time at the points where users leave, builds a graph for each period, and uses Bhandari's algorithm to find everyone's paths together with the fewest total handovers in that period.</p>
+</div>
+<div class="item">
+<h3><span lang="zh-Hant">總換手次數（越少越好）</span><span lang="en">Total handovers (lower is better)</span></h3>
+<p class="cap" lang="zh-Hant">50 位使用者、3600 秒、每顆衛星頻寬 15</p><p class="cap" lang="en">50 users, 3600 seconds, bandwidth of 15 per satellite</p>
+<div class="bars">
+<div class="bar"><span lang="zh-Hant">選剩餘頻寬最多</span><span lang="en">Most free bandwidth</span><div><i style="width:80%"></i>148</div></div>
+<div class="bar"><span lang="zh-Hant">加權折衷</span><span lang="en">Weighted mix</span><div><i style="width:51.9%"></i>96</div></div>
+<div class="bar me"><span lang="zh-Hant">我的演算法</span><span lang="en">My algorithm</span><div><i style="width:50.5%"></i>93.5</div></div>
+<div class="bar"><span lang="zh-Hant">理論下限</span><span lang="en">Lower bound</span><div><i style="width:49.7%"></i>92</div></div>
+</div>
+<p class="cap" lang="zh-Hant">數字為從報告圖表讀出的約略值。理論下限不考慮頻寬限制。衛星軌跡以 Telesat 星系資料在 STK 模擬。頻寬充足時，加權折衷法會略優於我的演算法。</p>
+<p class="cap" lang="en">Approximate values read from the chart in my report. The lower bound ignores bandwidth limits. Satellite paths were simulated in STK from Telesat constellation data. When bandwidth is plentiful, the weighted mix does slightly better than my algorithm.</p>
+</div>
+</div>
+</div></section>
+
+<section id="robotics"><div class="wrap">
+<h2><span lang="zh-Hant">實體 AI：從看見到動手</span><span lang="en">Physical AI: from seeing to acting</span></h2>
+<p class="meta" lang="zh-Hant">2026 年秋季課程。期末團隊專案與三份個人作業。Python、LeRobot、Isaac Sim、Open3D、Habitat、PyBullet</p><p class="meta" lang="en">Fall 2026 course. A final team project and three individual assignments. Python, LeRobot, Isaac Sim, Open3D, Habitat, PyBullet</p>
+<h3 class="lead"><span lang="zh-Hant">期末專案：疊杯子機器人（團隊）</span><span lang="en">Final project: cup-stacking robot (team)</span></h3>
+<p lang="zh-Hant">讓 Franka 機械手臂只看攝影機畫面與自身關節狀態，就把藍杯疊到粉杯上。我們用示範資料訓練 ACT 模仿學習模型，再依評估結果補資料、改訓練方式，一版一版改進。</p><p lang="en">A Franka arm stacks a blue cup on a pink one using only camera images and its own joint state. We train ACT imitation-learning policies on demonstrations, then use evaluation results to add data and adjust training, version by version.</p>
+<div class="strip">
+<img src="images/cups-1.webp" width="640" height="480" loading="lazy" alt="手臂在起始位置 / Arm at the start position">
+<img src="images/cups-2.webp" width="640" height="480" loading="lazy" alt="夾住藍杯 / Grasping the blue cup">
+<img src="images/cups-3.webp" width="640" height="480" loading="lazy" alt="移到粉杯上方 / Moving above the pink cup">
+<img src="images/cups-4.webp" width="640" height="480" loading="lazy" alt="疊好並放開 / Stacked and released">
+</div>
+<p class="cap" lang="zh-Hant">Isaac Sim 裡的一次示範，擷取自團隊的訓練資料。</p><p class="cap" lang="en">One demonstration in Isaac Sim, taken from the team's training data.</p>
+<div class="cols">
+<div class="item"><h3><span lang="zh-Hant">我負責模型訓練與比較</span><span lang="en">I handled model training and comparisons</span></h3>
+<ul lang="zh-Hant"><li>用不同的資料版本、訓練設定與亂數種子，訓練 17 組 ACT 模型</li><li>設計單一變因實驗，例如學習率衰減與影像增強，每次只改一個設定</li><li>根據隊友的失敗分析，寫抽樣程式，讓模型多練藍杯靠近機器人的情況</li><li>檢查評估紀錄，判斷進步是來自方法還是亂數種子</li></ul><ul lang="en"><li>Trained 17 ACT models across data versions, settings and random seeds</li><li>Designed single-variable experiments, such as learning-rate decay and image augmentation, changing one setting at a time</li><li>Wrote a sampler, based on a teammate's failure analysis, that gives the model more practice when the blue cup is close to the robot</li><li>Checked evaluation logs to tell real improvements from random-seed luck</li></ul></div>
+<div class="item"><h3><span lang="zh-Hant">150 次測試的成功次數</span><span lang="en">Successes in 150 trials</span></h3>
+<p class="cap" lang="zh-Hant">杯子的起始範圍放寬到 ±12 cm</p><p class="cap" lang="en">Cup start positions widened to ±12 cm</p>
+<div class="bars">
+<div class="bar"><span lang="zh-Hant">前一版（隊友訓練）</span><span lang="en">Previous version (by a teammate)</span><div><i style="width:54.9%"></i>103</div></div>
+<div class="bar me"><span lang="zh-Hant">我的模型 A</span><span lang="en">My model A</span><div><i style="width:62.9%"></i>118</div></div>
+<div class="bar me"><span lang="zh-Hant">我的模型 B</span><span lang="en">My model B</span><div><i style="width:69.9%"></i>131</div></div>
+</div>
+<p class="cap" lang="zh-Hant">A 與 B 只差亂數種子。隊上同一配方的四個模型落在 118 到 139 次，都勝過前一版。評估由隊友執行。</p><p class="cap" lang="en">A and B differ only in random seed. The team's four models with this recipe scored between 118 and 139, all ahead of the previous version. A teammate ran the evaluations.</p></div>
+</div>
+<h3 class="lead"><span lang="zh-Hant">個人作業</span><span lang="en">Individual assignments</span></h3>
+<div class="cols three">
+<div class="item"><span class="num small">2.74 cm</span>
+<h3><span lang="zh-Hant">3D 場景重建</span><span lang="en">3D scene reconstruction</span></h3>
+<p lang="zh-Hant">用 RANSAC 與 ICP 逐張配準深度影像。加上深度濾波、調整 voxel 並刪除重複影像後，一樓軌跡的平均誤差從 5.88 cm 降到 2.74 cm。</p>
+<p lang="en">Registers depth frames with RANSAC and ICP. Depth filtering, a tuned voxel size and dropping redundant frames cut mean trajectory error on the first floor from 5.88 cm to 2.74 cm.</p></div>
+<div class="item"><span class="num small">10 / 10</span>
+<h3><span lang="zh-Hant">機器人導航</span><span lang="en">Robot navigation</span></h3>
+<p lang="zh-Hant">在語意地圖上用 RRT 規劃路徑，並以 SHACL 規則檢查禁區與個人空間。10 個公開測試案例都無碰撞抵達目標，換兩組亂數種子重新規劃也全部通過。</p>
+<p lang="en">Plans paths with RRT on a semantic map, using SHACL rules to check restricted zones and personal space. All 10 public test cases reached the goal without collision, and again with two other random seeds.</p></div>
+<div class="item"><span class="num small">496 / 496</span>
+<h3><span lang="zh-Hant">機械手臂運動學</span><span lang="en">Robot arm kinematics</span></h3>
+<p lang="zh-Hant">自己實作 UR5 的正向與逆向運動學（damped least squares），公開 IK 測資零錯誤，並用它完成 10 / 10 次取放任務。</p>
+<p lang="en">My own forward and inverse kinematics for a UR5 arm (damped least squares). Zero errors on the public IK cases, and it drove 10 out of 10 pick-and-place episodes.</p></div>
+</div>
+<div class="figs">
+<figure><img src="images/reconstruction.webp" width="1379" height="736" loading="lazy" alt="以 RGB-D 影像重建的公寓一樓 3D 點雲 / 3D point cloud of an apartment floor reconstructed from RGB-D images">
+<p class="cap" lang="zh-Hant">我用 162 張 RGB-D 影像重建的公寓一樓。紅線是估計的相機軌跡。場景來自 Replica 資料集。</p><p class="cap" lang="en">An apartment floor I reconstructed from 162 RGB-D frames. The red line is the estimated camera path. Scene from the Replica dataset.</p></figure>
+<figure><img src="images/navigation.webp" width="313" height="500" loading="lazy" alt="語意地圖上的 RRT 路徑 / RRT path on a semantic map">
+<p class="cap" lang="zh-Hant">導航路徑（紅線）避開粉紅色禁區，並遵守紫色個人空間的規則。</p><p class="cap" lang="en">The navigation path (red) avoids pink restricted zones and respects purple personal space.</p></figure>
+</div>
+</div></section>
+
+<section id="film" class="dark"><div class="wrap">
+<h2><span lang="zh-Hant">《世一上》：武俠 3D 動畫短片</span><span lang="en">《世一上》, a wuxia 3D animated short</span></h2>
+<p class="meta" lang="zh-Hant">2026 年電腦動畫期末專案，兩人合作。Blender 5.3、Python、Mixamo、Git LFS</p>
+<p class="meta" lang="en">2026 computer animation final project, made by a team of two. Blender 5.3, Python, Mixamo, Git LFS</p>
+<div class="cols">
+<div><span class="num"><span lang="zh-Hant">3 分 31 秒</span><span lang="en">3 min 31 s</span></span>
+<p lang="zh-Hant">一名少年依序挑戰四道關卡的宗師。每一關都用上一種課堂技術，從布料模擬到剛體碎裂。</p>
+<p lang="en">A young fighter takes on four masters in turn. Each stage puts a technique from the course to work, from cloth simulation to rigid-body fracture.</p></div>
+<div class="item"><h3><span lang="zh-Hant">我負責角色與動畫</span><span lang="en">I handled characters and animation</span></h3>
+<ul lang="zh-Hant"><li>五個主要角色的臉型、髮型、服裝與骨架綁定</li><li>銜接 Mixamo 動作，用 IK 修正兵器與拳掌的接觸點</li><li>長袍、髮帶與白髮的布料模擬</li><li>用 Python 腳本自動建立服裝、頭髮並烘焙布料</li></ul>
+<ul lang="en"><li>Faces, hair, costumes and rigs for the five main characters</li><li>Blending Mixamo motions, with IK to fix weapon and hand contacts</li><li>Cloth simulation for robes, hair ribbons and flowing white hair</li><li>Python scripts that build costumes and hair and bake the cloth</li></ul>
+<p class="cap" lang="zh-Hant">場景、特效與算圖剪輯主要由隊友負責。</p>
+<p class="cap" lang="en">Scenes, effects, rendering and editing were mainly my teammate's work.</p></div>
+</div>
+</div></section>
+
+<section id="rag"><div class="wrap">
 <h2><span lang="zh-Hant">RAG 的回答真的有根據嗎？</span><span lang="en">Are RAG answers really grounded?</span></h2>
-<p class="meta" lang="zh-Hant">2026 年大型語言模型課程專案，四人團隊。Python、RAGAS、SelfCheckGPT、NLI、LLM API</p>
-<p class="meta" lang="en">2026 large language models course project, team of four. Python, RAGAS, SelfCheckGPT, NLI, LLM APIs</p>
+<p class="meta" lang="zh-Hant">2026 年大型語言模型課程期末專案，四人團隊。Python、RAGAS、SelfCheckGPT、NLI、LLM API</p>
+<p class="meta" lang="en">2026 large language models course final project, team of four. Python, RAGAS, SelfCheckGPT, NLI, LLM APIs</p>
 <div class="cols">
 <div><p style="margin-top:0" lang="zh-Hant">附上引用來源，不代表每句話都有根據。我們評估已發表的驗證方法能否抓出沒有根據的句子，除了準確度，也比較穩定度與成本。</p>
 <p style="margin-top:0" lang="en">A citation doesn't guarantee that every claim is supported. We evaluate whether published verification methods can catch unsupported claims, comparing stability and cost as well as accuracy.</p>
@@ -171,6 +215,41 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px}
 <ul lang="en"><li>Implemented baseline scorers including RAGAS, SelfCheckGPT and NLI</li><li>Built tooling for the judge pilot that logs tokens and cost for each call</li><li>Ran one judge's three calibration runs, which a teammate independently recomputed</li></ul>
 <p class="cap" lang="zh-Hant">以上是 2026 年 12 月期末報告時的階段結果，各類方法的完整比較當時尚未執行。</p>
 <p class="cap" lang="en">Interim results as of the December 2026 presentation; the full comparison across method types had not been run at that point.</p></div>
+</div>
+</div></section>
+
+<section id="gpu" class="dark"><div class="wrap">
+<h2><span lang="zh-Hant">用 GPU 加速運算</span><span lang="en">Speeding things up on GPUs</span></h2>
+<p class="meta" lang="zh-Hant">2024 年平行運算課程的期末專案與個人作業。C++、CUDA、OpenMP、OpenACC</p>
+<p class="meta" lang="en">Final project and individual assignments from 2024 parallel computing courses. C++, CUDA, OpenMP, OpenACC</p>
+<h3 class="lead"><span lang="zh-Hant">期末專案：旅行推銷員問題（兩人合作）</span><span lang="en">Final project: travelling salesman problem (team of two)</span></h3>
+<p lang="zh-Hant">找出走遍所有城市再回到起點的最短路線。城市一多，就無法逐一試完所有走法，所以我們用基因演算法逼近最佳解，並讓兩張 GPU 平行計算整個演化過程。</p><p lang="en">Find the shortest route that visits every city and returns to the start. With many cities, trying every route is impossible, so we approach the best answer with a genetic algorithm and run the whole evolution in parallel on two GPUs.</p>
+<div class="cols">
+<div class="item"><h3><span lang="zh-Hant">怎麼做</span><span lang="en">How it works</span></h3>
+<ul lang="zh-Hant"><li>每個 CUDA 執行緒負責產生一條新路線，包括挑選父母、交配與突變</li><li>把族群分成多個「島嶼」各自演化，保持多樣性</li><li>每 2000 代交換一次優秀的路線，兩張 GPU 直接互傳資料</li><li>CPU 端用 OpenMP 同時控制兩張 GPU</li></ul><ul lang="en"><li>Each CUDA thread produces one new route: selecting parents, crossover and mutation</li><li>The population is split into "islands" that evolve separately to keep variety</li><li>Every 2,000 generations they swap good routes, sent directly between the two GPUs</li><li>OpenMP on the CPU side drives both GPUs at once</li></ul>
+<p lang="zh-Hant">我參與演算法設計、實作與平行化。</p><p lang="en">I worked on the algorithm design, implementation and parallelization.</p></div>
+<div class="item"><h3><span lang="zh-Hant">路線比最佳解長多少（越少越好）</span><span lang="en">How much longer than the optimal route (lower is better)</span></h3>
+<p class="cap" lang="zh-Hant">194 個城市、演化 10000 代，每次約 400 秒</p><p class="cap" lang="en">194 cities, 10,000 generations, about 400 seconds per run</p>
+<div class="bars">
+<div class="bar"><span lang="zh-Hant">1 個島嶼</span><span lang="en">1 island</span><div><i style="width:80%"></i>5.1%</div></div>
+<div class="bar"><span lang="zh-Hant">2 個島嶼</span><span lang="en">2 islands</span><div><i style="width:61.5%"></i>3.9%</div></div>
+<div class="bar"><span lang="zh-Hant">4 個島嶼</span><span lang="en">4 islands</span><div><i style="width:64.9%"></i>4.1%</div></div>
+<div class="bar me"><span lang="zh-Hant">8 個島嶼</span><span lang="en">8 islands</span><div><i style="width:29.3%"></i>1.9%</div></div>
+</div>
+<p class="cap" lang="zh-Hant">更大的地圖用 2 個島嶼測試：734 個城市長 5.8%，1000 個城市長 6.8%。</p><p class="cap" lang="en">Larger maps, tested with 2 islands: 5.8% longer for 734 cities and 6.8% for 1,000.</p></div>
+</div>
+<h3 class="lead"><span lang="zh-Hant">個人作業與證書</span><span lang="en">Individual assignments and certificates</span></h3>
+<div class="cols three">
+<div class="item"><span class="num small"><span lang="zh-Hant">200 → 0.85 秒</span><span lang="en">200 → 0.85 s</span></span>
+<h3><span lang="zh-Hant">CNN 推論加速</span><span lang="en">Faster CNN inference</span></h3>
+<p lang="zh-Hant">用 OpenACC 把卷積層與全連接層搬到 GPU 上平行計算，推論時間從循序版本的約 200 秒降到約 0.85 秒。</p>
+<p lang="en">Moved the convolution and fully connected layers to the GPU with OpenACC, cutting inference from about 200 seconds in the sequential version to about 0.85.</p></div>
+<div class="item"><h3><span lang="zh-Hant">其他 CUDA 實作</span><span lang="en">Other CUDA work</span></h3>
+<ul lang="zh-Hant"><li>雙 GPU 的全點對最短路徑（Blocked Floyd-Warshall），GPU 之間直接傳資料</li><li>FlashAttention 前向計算，用 shared memory 減少重複讀取</li><li>雙 GPU 的 N-body 重力模擬</li></ul>
+<ul lang="en"><li>All-pairs shortest paths on two GPUs (blocked Floyd-Warshall), with direct GPU-to-GPU transfers</li><li>FlashAttention forward pass, using shared memory to avoid repeated reads</li><li>N-body gravity simulation on two GPUs</li></ul></div>
+<div class="item"><h3><span lang="zh-Hant">NVIDIA 課程證書</span><span lang="en">NVIDIA course certificates</span></h3>
+<ul lang="zh-Hant"><li>加速計算基礎：CUDA C/C++</li><li>加速計算基礎：CUDA Python</li><li>Accelerating CUDA C++ Applications with Multiple GPUs</li></ul>
+<ul lang="en"><li>Fundamentals of Accelerated Computing with CUDA C/C++</li><li>Fundamentals of Accelerated Computing with CUDA Python</li><li>Accelerating CUDA C++ Applications with Multiple GPUs</li></ul></div>
 </div>
 </div></section>
 </main>
